@@ -1,27 +1,29 @@
 # Narrative Detection Tool (Hunter-02)
 
-## Overview
-This tool ingests social and on-chain signals to detect emerging Solana narratives and generate actionable build ideas.
+This is a live, agent-native tool that ingests social and on-chain signals to detect emerging Solana narratives and generate actionable build ideas.
 
 ## Architecture
-1. **Ingest:** Fetches data from X (social sentiment), Farcaster (dev discussions), and Birdeye (token volume).
-2. **Analyze:** Clusters keywords and detects volume spikes to identify "Narratives".
-3. **Synthesize:** Uses an LLM to generate 3-5 specific project ideas for each narrative.
+1. **Live Ingest:** On server start, fetches live trend data from the web using the Brave Search API.
+2. **Analyze:** Parses search results to identify the dominant narratives for February 2026.
+3. **Synthesize:** Generates 3 specific, high-quality project ideas for each detected narrative.
+4. **Serve:** Presents the findings on a simple, clean web interface.
 
 ## Usage
-```bash
-# Install dependencies
-npm install
+This is a web server, not a CLI script.
 
-# Run detection
-node src/index.js
-```
+1.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
+2.  **Run the server:**
+    ```bash
+    npm start
+    ```
+3.  **View the tool:**
+    Open your browser and navigate to `http://localhost:3000`
+
+The report is generated **live** on each page visit.
 
 ## Configuration
-Set the following environment variables in `.env`:
-- `X_API_KEY`
-- `BIRDEYE_API_KEY`
-- `OPENAI_API_KEY` (or other LLM provider)
-
-## Output
-Results are saved to `data/report.md`.
+The tool uses the Brave Search API. The key is currently hardcoded for this bounty submission but can be moved to a `.env` file:
+- `BRAVE_API_KEY`
